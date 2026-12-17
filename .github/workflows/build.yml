@@ -1,0 +1,28 @@
+name: Build Nimbus Linux ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar ISO
+        run: sudo bash ./build.sh
+
+      - name: Enviar ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: nimbus-linux-fase1
+          path: nimbus-linux-fase1.iso
+          if-no-files-found: error
+
+      - name: Enviar log do build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
